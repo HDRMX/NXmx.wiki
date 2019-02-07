@@ -71,6 +71,6 @@ One would need to decide if N is always the same as nimages or if it is the numb
 
 The static and dynamic masks may be later updated e.g. by user operation so a further option is to have HDF5 hard links within the file to the locations agreed (i.e. /entry/shadow etc.) from where they are e.g. /entry/shadow-20190206085241. Since the masks are likely to be relatively small this should be harmless. 
 
-# Update
+# Updates
 
-As of commit ```[master 6ba461279]``` the dials tool mentioned above makes the shadow dataset in /entry/shadow/dynamic_mask. 
+As of commit ```[master 6ba461279]``` the dials tool mentioned above makes the shadow dataset in /entry/shadow/dynamic_mask. Example data set with this dynamic shadow mask can be found at https://zenodo.org/record/2559150 
