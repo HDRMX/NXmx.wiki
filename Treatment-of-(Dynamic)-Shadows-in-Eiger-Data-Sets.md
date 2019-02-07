@@ -50,3 +50,27 @@ image = -2 * mask + (~mask) * image
 ```
 
 to apply the mask to the original image data. 
+
+# Further discussion from mailing list
+
+One could think of this also as
+
+```
+ /entry/shadow/static_mask   External Link {identifier_shadow.h5//static_mask}
+ /entry/shadow/dynamic_mask  External Link {identifier_shadow.h5//dynamic_mask}
+```
+
+1. /static_mask a single 2D array with the same size as the image (similar to /pixel_mask)
+1. /dynamic_mask being an (optional) number of N 2D arrays (with each 2D array again the size of an image).
+
+One would need to decide if N is always the same as nimages or if it is the number of affected images (and each 2D array has an attribute to let the application know which image it should apply to)
+
+ - GW response to latter is that we can handle this with HDF5 fill values as done above in the dials tool. Keeping 2D and 3D mask images separate though seems like a good idea, as well as being highly prescriptive over the shape of the arrays (i.e. 2D _must_ be the same shape as an image, 3D _must_ be the shape of the raw data array).
+
+# Further offline discussion
+
+The static and dynamic masks may be later updated e.g. by user operation so a further option is to have HDF5 hard links within the file to the locations agreed (i.e. /entry/shadow etc.) from where they are e.g. /entry/shadow-20190206085241. Since the masks are likely to be relatively small this should be harmless. 
+
+# Update
+
+As of commit ```[master 6ba461279]``` the dials tool mentioned above makes the shadow dataset in /entry/shadow/dynamic_mask. 
